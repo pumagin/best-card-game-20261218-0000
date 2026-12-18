@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duels — a card duel against the Warden</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="scorebar">
+    <div class="fighter" id="warden-panel">
+      <div class="fighter-name">🛡 The Warden <span class="tricks" id="warden-tricks"></span></div>
+      <div class="lifebar"><div class="lifefill foe" id="warden-life"></div><span id="warden-life-num"></span></div>
+      <div class="badges" id="warden-badges"></div>
+    </div>
+    <div id="round-box">
+      <div id="game-title">EMBERFALL DUELS</div>
+      <div id="round-label">Round 1 of 12</div>
+      <button id="mute-btn" type="button" title="Toggle sound (M)">🔊 Sound</button>
+    </div>
+    <div class="fighter" id="you-panel">
+      <div class="fighter-name">⚔ You <span class="tricks" id="you-tricks"></span></div>
+      <div class="lifebar"><div class="lifefill" id="you-life"></div><span id="you-life-num"></span></div>
+      <div class="badges" id="you-badges"></div>
+    </div>
+  </header>
+
+  <main id="table">
+    <section id="board">
+      <div class="hand-row" id="warden-hand" aria-label="The Warden's hand"></div>
+      <div id="arena">
+        <div class="slot-wrap"><div class="slot-label">WARDEN PLAYS</div><div class="slot" id="slot-warden"></div></div>
+        <div id="versus">
+          <div id="vs-badge">VS</div>
+          <div id="clash-text">Play a card to begin the duel.</div>
+          <div id="turn-hint"></div>
+        </div>
+        <div class="slot-wrap"><div class="slot-label">YOU PLAY</div><div class="slot" id="slot-you"></div></div>
+      </div>
+      <div class="hand-row" id="your-hand" aria-label="Your hand"></div>
+      <div id="controls">
+        <button id="burn-btn" type="button">🔥 Burn a card for +2 Focus (F)</button>
+        <button id="restart-btn" type="button">↻ New duel</button>
+        <span id="keys-hint">Keys: 1–7 play a card · F burn mode · Enter start</span>
+      </div>
+    </section>
+    <aside id="side">
+      <h2>How to play</h2>
+      <ul class="rules">
+        <li><b>Win the clash:</b> higher total wins. The loser takes damage equal to the difference (max 8).</li>
+        <li><b>Suit cycle (+3):</b> <span class="s-ember">▲ Ember</span> beats <span class="s-grove">◆ Grove</span> beats <span class="s-gale">≋ Gale</span> beats <span class="s-tide">● Tide</span> beats <span class="s-ember">▲ Ember</span>.</li>
+        <li><b>Court cards (7–9)</b> trigger a power when they win: Ember burns +2, Tide heals 3, Grove shields 4, Gale draws 2.</li>
+        <li><b>Burn</b> one card per round for +2 Focus on your next clash — then you still play a card.</li>
+        <li>Lead alternates each round: when the Warden leads, you answer its card; when you lead, it answers yours.</li>
+        <li>Reduce the Warden to 0 life, or lead on life after 12 rounds.</li>
+      </ul>
+      <h2>Duel log</h2>
+      <ol id="log"></ol>
+    </aside>
+  </main>
+
+  <div class="overlay" id="title-screen">
+    <div class="panel">
+      <div class="crest">▲ ◆ ≋ ●</div>
+      <h1>Emberfall Duels</h1>
+      <p class="tagline">Twelve rounds. Four elements. One Warden who reads your hand.</p>
+      <p>Out-clash the Warden card by card: exploit the suit cycle for +3,
+         time your court cards (7–9) for their powers, and burn weak cards
+         into Focus. First to 0 life falls.</p>
+      <div class="cycle">▲ Ember → ◆ Grove → ≋ Gale → ● Tide → ▲ Ember</div>
+      <button id="start-btn" type="button">⚔ Begin the duel</button>
+      <p class="small">Mouse or keys 1–7 · F burns for Focus · fully offline</p>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="end-screen">
+    <div class="panel">
+      <div class="crest" id="end-crest">🏆</div>
+      <h1 id="end-title">Victory!</h1>
+      <p id="end-text"></p>
+      <div id="end-stats"></div>
+      <button id="again-btn" type="button">↻ Duel again</button>
+    </div>
+  </div>
+  <div id="fx-layer"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
